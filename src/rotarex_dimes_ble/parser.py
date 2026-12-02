@@ -59,12 +59,12 @@ class RotarexDimesBluetoothDeviceData(BluetoothData):
         self.set_device_type("Dimes Wave")
         self.set_device_name(name)
 
-        # The sensor advertises zeros right after a battery change or power on
-        if not any(data):
-            return
         battery, raw_level = data[1], data[2]
-        if battery > 100 or raw_level > 100:
-            _LOGGER.debug("Out of range Rotarex payload: %s", data.hex())
+        # Until its first measurement after a battery change or power on, the
+        # sensor advertises a 0 % battery (00000000, 01000000) or out of range
+        # values (0000fefe)
+        if battery == 0 or battery > 100 or raw_level > 100:
+            _LOGGER.debug("Rotarex payload without a measurement: %s", data.hex())
             return
         self.update_predefined_sensor(SensorLibrary.BATTERY__PERCENTAGE, battery)
         self.update_sensor(

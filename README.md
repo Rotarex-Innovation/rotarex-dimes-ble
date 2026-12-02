@@ -44,7 +44,7 @@ The sensor reports a raw level. Like the ROTAREX DIMES app, the parser converts 
   - byte 3: not used
 - The main advertisement packet (`ADV_IND`) holds the flags, the service UUID and the manufacturer data, so passive scanning is enough. The scan response only holds the local name `SRG-1-WAVE` and the TX power.
 - The sensor advertises continuously, but refreshes the measured values every 20 minutes.
-- A payload of only zeros is sent right after a battery change or power on and is ignored.
+- Right after a battery change or power on, until its first measurement, the sensor advertises payloads such as `00000000`, `01000000` or `0000fefe`. Payloads with a 0 % battery or a value above 100 are ignored.
 
 ## Development
 

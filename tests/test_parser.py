@@ -167,6 +167,8 @@ def test_ignored_advertisements(service_info: BluetoothServiceInfo) -> None:
     "payload",
     [
         pytest.param(bytes(4), id="reset_zeros"),
+        pytest.param(bytes.fromhex("01000000"), id="reset_with_status_flag"),
+        pytest.param(bytes.fromhex("0000fefe"), id="no_measurement_yet"),
         pytest.param(bytes.fromhex("00651414"), id="battery_101"),
         pytest.param(bytes.fromhex("00596514"), id="level_101"),
     ],
